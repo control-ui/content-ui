@@ -9,6 +9,7 @@ export default defineConfig({
     },
 
     server: {
+        host: true,
         // needed for codesandbox, which can be under hosted under any hostname,
         // https://github.com/vitejs/vite/security/advisories/GHSA-vg6x-rcgg-rjx6
         allowedHosts: true,
