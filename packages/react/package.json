@@ -1,6 +1,6 @@
 {
     "name": "@content-ui/react",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "description": "",
     "author": "Michael Becker <michael@bemit.codes> (https://bemit.codes)",
     "license": "MIT",
@@ -62,10 +62,6 @@
         "./useContent": {
             "types": "./useContent.d.ts",
             "import": "./useContent.js"
-        },
-        "./useContentEditor": {
-            "types": "./useContentEditor.d.ts",
-            "import": "./useContentEditor.js"
         },
         "./useLeafFollower": {
             "types": "./useLeafFollower.d.ts",
