@@ -67,6 +67,10 @@
             "types": "./useLeafFollower.d.ts",
             "import": "./useLeafFollower.js"
         },
+        "./useSelectionFollower": {
+            "types": "./useSelectionFollower.d.ts",
+            "import": "./useSelectionFollower.js"
+        },
         "./useMemoObject": {
             "types": "./useMemoObject.d.ts",
             "import": "./useMemoObject.js"

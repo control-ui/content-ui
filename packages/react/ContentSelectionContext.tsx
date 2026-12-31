@@ -1,3 +1,8 @@
+import {
+    createLeafFollowerRegistry,
+    LeafFollowerContext,
+    useSelectionFollower,
+} from '@content-ui/react/useSelectionFollower'
 import { isLeafSelected } from '@content-ui/react/Utils/isLeafSelected'
 import {
     createContext, useContext,
@@ -74,6 +79,12 @@ export type ContentSelectionSettings = {
      * If `true`, the editor view will adjust to keep the selection in sight.
      */
     followFocus?: boolean
+
+    /**
+     * Debounce delay in milliseconds before scrolling to follow selection.
+     * Defaults to `40`.
+     */
+    followDelay?: number
 }
 
 export type ContentSelectionState<T extends ContentSelection = ContentSelection> = {
@@ -97,6 +108,7 @@ export type SelectionStore<T extends ContentSelection = ContentSelection> = {
 
 export const defaultSelectionSettings: ContentSelectionSettings = {
     followFocus: true,
+    followDelay: 40,
     showFocus: true,
     showOnFocus: false,
 }
@@ -164,35 +176,44 @@ export function useSelectionStore<TSelection extends ContentSelection = ContentS
     settings?: ContentSelectionSettings,
     initial?: TSelection | undefined | (() => TSelection | undefined),
 ) {
+    const {
+        showFocus = defaultSelectionSettings.showFocus,
+        showOnFocus = defaultSelectionSettings.showOnFocus,
+        followFocus = defaultSelectionSettings.followFocus,
+        followDelay = defaultSelectionSettings.followDelay,
+    } = settings || {}
+
     const [store] = useState<SelectionStore<TSelection>>(
         () => createSelectionStore<TSelection>(
             typeof initial === 'function'
                 ? initial()
                 : initial,
-            settings,
+            {
+                followFocus,
+                followDelay,
+                showOnFocus,
+                showFocus,
+            },
         ),
     )
 
-    const {
-        showFocus = defaultSelectionSettings.showFocus,
-        showOnFocus = defaultSelectionSettings.showOnFocus,
-        followFocus = defaultSelectionSettings.followFocus,
-    } = settings || {}
     useEffect(() => {
         const currentSettings = store.getSettings()
         if(
             currentSettings.showOnFocus === showOnFocus
             && currentSettings.showFocus === showFocus
             && currentSettings.followFocus === followFocus
+            && currentSettings.followDelay === followDelay
         ) {
             return
         }
         store.setSettings({
             followFocus,
+            followDelay,
             showOnFocus,
             showFocus,
         })
-    }, [followFocus, showOnFocus, store, showFocus])
+    }, [followFocus, followDelay, showOnFocus, store, showFocus])
 
     return store
 }
@@ -240,71 +261,19 @@ export const ContentSelectionProvider = <TSelection extends ContentSelection = C
     {
         children,
         selectionStore,
-        // delay = 41,
     }: PropsWithChildren<{
         selectionStore: SelectionStore<TSelection> | undefined
-        // /**
-        //  * Debounce delay for updating the selection.
-        //  */
-        // delay?: number
     }>,
 ) => {
-    // todo: extract scribble as debounce store? or add debounce to respective other event listener/handler?
-    // const store = useSelectionStore<TSelection>(
-    //     () => selectionStore?.getSnapshot(),
-    //     {showOnFocus, followFocus},
-    // )
-    //
-    // const timerRef = useRef(false)
-    // useEffect(() => {
-    //     if(!selectionStore) {
-    //         store.setSelection(undefined)
-    //         return
-    //     }
-    //     // todo: using this provider for debouncing atm., move out of here? check again later
-    //     let timer: ReturnType<typeof setTimeout>
-    //     let timerReset: ReturnType<typeof setTimeout>
-    //     const sub = () => {
-    //         clearTimeout(timer)
-    //         clearTimeout(timerReset)
-    //         timer = setTimeout(() => {
-    //             store.setSelection(selectionStore.getSnapshot())
-    //
-    //             timerReset = setTimeout(() => {
-    //                 timerRef.current = false
-    //             }, delay * 2)
-    //         }, timerRef.current ? delay : 0)
-    //         timerRef.current = true
-    //     }
-    //     const unsub = selectionStore.subscribe(sub)
-    //     return () => {
-    //         unsub()
-    //         clearTimeout(timer)
-    //         clearTimeout(timerReset)
-    //     }
-    // }, [store, selectionStore, delay])
-
-    // useEffect(() => {
-    //     if(!selectionStore) return
-    //     const currentSettings = selectionStore.getSettings()
-    //     if(
-    //         currentSettings.showOnFocus === showOnFocus
-    //         && currentSettings.showFocus === showFocus
-    //         && currentSettings.followFocus === followFocus
-    //     ) {
-    //         return
-    //     }
-    //     selectionStore.setSettings({
-    //         followFocus,
-    //         showOnFocus,
-    //         showFocus,
-    //     })
-    // }, [followFocus, showOnFocus, selectionStore, showFocus])
+    const [followerRegistry] = useState(createLeafFollowerRegistry)
+    useSelectionFollower(selectionStore as SelectionStore<any> | undefined, followerRegistry)
 
     return <ContentSelectionContext.Provider
         value={selectionStore as SelectionStore<any> | undefined}
     >
-        {children}
+        <LeafFollowerContext.Provider value={selectionStore ? followerRegistry : undefined}>
+            {children}
+        </LeafFollowerContext.Provider>
     </ContentSelectionContext.Provider>
 }
 
