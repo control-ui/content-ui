@@ -95,7 +95,7 @@ export default [
                 {
                     paths: [
                         "@mui/material",
-                        "@mui/icon-material",
+                        "@mui/icons-material",
                     ],
                     patterns: [
                         "@mui/*/*/*",

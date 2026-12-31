@@ -22,23 +22,6 @@
     "plugins": [
     ],
     "env": {
-        "cjs": {
-            "presets": [
-                "@babel/preset-env",
-                [
-                    "@babel/preset-react",
-                    {
-                        "runtime": "automatic"
-                    }
-                ],
-                [
-                    "@babel/preset-typescript",
-                    {
-                        "onlyRemoveTypeImports": false
-                    }
-                ]
-            ]
-        },
         "test": {
             "presets": [
                 [
