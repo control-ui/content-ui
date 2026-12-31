@@ -1,4 +1,4 @@
-import { ContentLeafsProvider, ContentRendererMemo } from '@content-ui/react/ContentLeafsContext'
+import { ContentLeavesProvider, ContentRendererMemo } from '@content-ui/react/ContentLeavesContext'
 import { Validator } from '@ui-schema/json-schema'
 import React from 'react'
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
@@ -112,12 +112,12 @@ export const App: React.ComponentType<{}> = () => {
                             binding={customBinding}
                             validate={validate}
                         >
-                            <ContentLeafsProvider
+                            <ContentLeavesProvider
                                 Renderer={ContentRendererMemo}
                                 renderMap={contentUIMapping}
                             >
                                 <Layout/>
-                            </ContentLeafsProvider>
+                            </ContentLeavesProvider>
                         </UIMetaProvider>
                     </LocalizationProvider>
                 </SnackProvider>

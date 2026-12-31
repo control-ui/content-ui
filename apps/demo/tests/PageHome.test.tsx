@@ -1,7 +1,7 @@
 /**
  * @jest-environment jsdom
  */
-import { ContentLeafsProvider, ContentRendererMemo } from '@content-ui/react/ContentLeafsContext'
+import { ContentLeavesProvider, ContentRendererMemo } from '@content-ui/react/ContentLeavesContext'
 import { it, expect, describe } from '@jest/globals'
 import '@testing-library/jest-dom/jest-globals'
 import { render, screen } from '@testing-library/react'
@@ -57,11 +57,11 @@ describe('PageHome', () => {
     it('PageHome Content', async() => {
         render(
             <BrowserRouter>
-                <ContentLeafsProvider Renderer={ContentRendererMemo} renderMap={contentUIMapping}>
+                <ContentLeavesProvider Renderer={ContentRendererMemo} renderMap={contentUIMapping}>
                     <Suspense>
                         <PageHome/>
                     </Suspense>
-                </ContentLeafsProvider>
+                </ContentLeavesProvider>
             </BrowserRouter>,
         )
         expect(await screen.findByText('Content-UI Demo')).toBeInTheDocument()

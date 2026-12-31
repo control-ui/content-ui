@@ -4,7 +4,7 @@ import { createContext, ReactNode, useContext, useMemo } from 'react'
 /**
  * @todo split up "base" vs custom, like MUI specific and allow overwriting via generics
  */
-export type LeafsSettings = {
+export type LeafSettings = {
     /**
      * Follow the editor selection by scrolling the viewer to a selected leaf.
      *
@@ -53,17 +53,27 @@ export type LeafsSettings = {
     //headlineOnCopy?: (doCopy: () => void) => void
 }
 
-export const LeafsSettingsContext = createContext<{ settings: LeafsSettings }>({settings: {}})
+/**
+ * @deprecated use `LeafSettings` instead
+ */
+export type LeafsSettings = LeafSettings
+
+export const LeafSettingsContext = createContext<{ settings: LeafSettings }>({settings: {}})
+
+/**
+ * @deprecated use `LeafSettingsContext` instead
+ */
+export const LeafsSettingsContext = LeafSettingsContext
 
 export const useSettings =
-    <TSettings extends object>(): LeafsSettings & Omit<NoInfer<TSettings>, keyof LeafsSettings> =>
-        useContext(LeafsSettingsContext).settings as LeafsSettings & Omit<NoInfer<TSettings>, keyof LeafsSettings>
+    <TSettings extends object>(): LeafSettings & Omit<NoInfer<TSettings>, keyof LeafSettings> =>
+        useContext(LeafSettingsContext).settings as LeafSettings & Omit<NoInfer<TSettings>, keyof LeafSettings>
 
 export const SettingsProvider = <TSettings extends object>(
     {
         children,
         ...props
-    }: LeafsSettings & Omit<NoInfer<TSettings>, keyof LeafsSettings | 'children'> & { children?: ReactNode | undefined },
+    }: LeafSettings & Omit<NoInfer<TSettings>, keyof LeafSettings | 'children'> & { children?: ReactNode | undefined },
 ) => {
     const settings = useMemoObject(props)
     const ctx = useMemo(() => {
@@ -72,5 +82,5 @@ export const SettingsProvider = <TSettings extends object>(
         }
     }, [settings])
 
-    return <LeafsSettingsContext.Provider value={ctx}>{children}</LeafsSettingsContext.Provider>
+    return <LeafSettingsContext.Provider value={ctx}>{children}</LeafSettingsContext.Provider>
 }

@@ -10,7 +10,7 @@ export interface ViewerProps {
 export interface ViewerFromTextProps {
     textValue: string
     /**
-     * @todo make available with `ContentLeafsProvider` or `LeafsSettings`/`SettingsProvider`?
+     * @todo make available with `ContentLeavesProvider` or `LeafSettings`/`SettingsProvider`?
      */
     processor: ContentProcessor
     parseDelay?: number

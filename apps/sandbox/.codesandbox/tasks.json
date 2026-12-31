@@ -1,0 +1,24 @@
+{
+    "$schema": "https://codesandbox.io/schemas/tasks.json",
+    "setupTasks": [
+        {
+            "name": "Install Dependencies",
+            "command": "npm install"
+        }
+    ],
+    "tasks": {
+        "start": {
+            "name": "Start Sandbox",
+            "command": "npm start",
+            "runAtStart": true,
+            "preview": {
+                "port": 5173
+            }
+        },
+        "build": {
+            "name": "Build Sandbox",
+            "command": "npm run build",
+            "runAtStart": false
+        }
+    }
+}

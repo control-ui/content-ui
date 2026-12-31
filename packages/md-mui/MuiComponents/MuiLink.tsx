@@ -24,7 +24,7 @@ export const MuiLink = forwardRef<HTMLAnchorElement, Omit<MuiLinkProps, 'compone
 /**
  * Preserves the `location.search` for links starting with `#` and not containing a `?`.
  *
- * > This also can be achieved with `LeafsSettings.linkAnchorToHref`, this component may or may not be better for performance, depending on your setup and app.
+ * > This also can be achieved with `LeafSettings.linkAnchorToHref`, this component may or may not be better for performance, depending on your setup and app.
  */
 export const MuiLinkWithSearch = forwardRef<HTMLAnchorElement, Omit<MuiLinkProps, 'component' | 'ref'> & LinkProps>(function MuiLink(
     {children, href: hrefInitial, ...props},

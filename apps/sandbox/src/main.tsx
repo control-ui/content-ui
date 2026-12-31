@@ -1,9 +1,9 @@
 import { MuiLink } from '@content-ui/md-mui/MuiComponents/MuiLink'
 import React, { useState } from 'react'
-import { ContentLeafsProvider, ContentRendererMemo } from '@content-ui/react/ContentLeafsContext'
+import { ContentLeavesProvider, ContentRendererMemo } from '@content-ui/react/ContentLeavesContext'
 import { StyledEngineProvider, ThemeProvider } from '@mui/material/styles'
 import CssBaseline from '@mui/material/CssBaseline'
-import { renderMapping } from '@content-ui/md-mui/LeafsMarkdown'
+import { renderMapping } from '@content-ui/md-mui/LeavesMarkdown'
 import { customTheme } from './theme.js'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
@@ -17,8 +17,8 @@ const themes = customTheme()
 
 const contentUIMapping: typeof renderMapping = {
     ...renderMapping,
-    leafs: {
-        ...renderMapping.leafs,
+    leaves: {
+        ...renderMapping.leaves,
     },
     components: {
         ...renderMapping.components,
@@ -39,12 +39,12 @@ const Main = () => {
     return <ThemeProvider theme={themes[theme]}>
         <CssBaseline/>
         <BrowserRouter>
-            <ContentLeafsProvider
+            <ContentLeavesProvider
                 Renderer={ContentRendererMemo}
                 renderMap={contentUIMapping}
             >
                 <App toggleTheme={toggleTheme}/>
-            </ContentLeafsProvider>
+            </ContentLeavesProvider>
         </BrowserRouter>
     </ThemeProvider>
 }

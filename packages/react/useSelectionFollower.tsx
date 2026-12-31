@@ -1,5 +1,5 @@
 import type { ContentSelection, SelectionStore } from '@content-ui/react/ContentSelectionContext'
-import type { LeafsSettings } from '@content-ui/react/LeafSettings'
+import type { LeafSettings } from '@content-ui/react/LeafSettings'
 import { getScrollableParent } from '@content-ui/react/Utils/getScrollableParent'
 import { isSelectionFollowFocus } from '@content-ui/react/Utils/isSelectionSetting'
 import { createContext, useEffect } from 'react'
@@ -8,9 +8,9 @@ export interface LeafFollowerEntry {
     element: HTMLElement | null
     startLine: number
     endLine: number
-    followEditor: LeafsSettings['followEditor']
-    scrollContainer: LeafsSettings['scrollContainer']
-    onFollowElement: NonNullable<LeafsSettings['onFollowElement']>
+    followEditor: LeafSettings['followEditor']
+    scrollContainer: LeafSettings['scrollContainer']
+    onFollowElement: NonNullable<LeafSettings['onFollowElement']>
 }
 
 export interface LeafFollowerRegistry {
