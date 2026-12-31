@@ -38,7 +38,7 @@ export interface TocHNode {
 
 /**
  * @todo is each TocListItem not also a TocList due to nesting?
- *       refactor together with the toc leafs
+ *       refactor together with the toc leaves
  */
 export interface TocList extends Omit<List, 'type' | 'children'> {
     type: 'tocList'

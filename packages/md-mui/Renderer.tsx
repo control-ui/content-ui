@@ -1,9 +1,9 @@
 import { Fragment, memo, ReactNode } from 'react'
 import { useContentContext } from '@content-ui/react/ContentFileContext'
 import Typography from '@mui/material/Typography'
-import { defaultTocIds, LeafToc, LeafTocContextType, useLeafToc } from '@content-ui/md-mui/Leafs/LeafToc'
+import { defaultTocIds, LeafToc, LeafTocContextType, useLeafToc } from '@content-ui/md-mui/Leaves/LeafToc'
 import { ContentLeaf } from '@content-ui/react/ContentLeaf'
-import { FootnoteSection } from '@content-ui/md-mui/Leafs/LeafFootnoteSection'
+import { FootnoteSection } from '@content-ui/md-mui/Leaves/LeafFootnoteSection'
 
 export interface RendererProps {
     handleTocClick?: LeafTocContextType['onClick']

@@ -1,24 +1,9 @@
-import { FC, useMemo } from 'react'
-import Box from '@mui/material/Box'
-import type { ListItem, Root } from 'mdast'
-import Typography from '@mui/material/Typography'
-import { ContentLeaf } from '@content-ui/react/ContentLeaf'
+export type {
+    /** @deprecated import from `@content-ui/md-mui/Leaves/LeafFootnoteSection` instead */
+    FootnoteSectionProps,
+} from '@content-ui/md-mui/Leaves/LeafFootnoteSection'
 
-export interface FootnoteSectionProps {
-    rootChildren: Root['children']
-}
-
-export const FootnoteSection: FC<FootnoteSectionProps> = ({rootChildren: footnoteDefinitions}) => {
-    const nextChild = useMemo(
-        () => ({type: 'list' as const, children: footnoteDefinitions as ListItem[]}),
-        [footnoteDefinitions],
-    )
-    return footnoteDefinitions?.length ?
-        <Box mt={2} pt={1} mb={2} sx={{borderTopWidth: '2px', borderTopColor: 'divider', borderTopStyle: 'dashed'}}>
-            <Typography variant={'subtitle1'} gutterBottom color={'textSecondary'}>Footnotes</Typography>
-            <ContentLeaf
-                elem={'list'}
-                child={nextChild}
-            />
-        </Box> : null
-}
+export {
+    /** @deprecated import from `@content-ui/md-mui/Leaves/LeafFootnoteSection` instead */
+    FootnoteSection,
+} from '@content-ui/md-mui/Leaves/LeafFootnoteSection'

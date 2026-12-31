@@ -47,6 +47,10 @@
             "types": "./ContentLeafsContext.d.ts",
             "import": "./ContentLeafsContext.js"
         },
+        "./ContentLeavesContext": {
+            "types": "./ContentLeavesContext.d.ts",
+            "import": "./ContentLeavesContext.js"
+        },
         "./ContentSelectionContext": {
             "types": "./ContentSelectionContext.d.ts",
             "import": "./ContentSelectionContext.js"

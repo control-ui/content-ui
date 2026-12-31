@@ -1,8 +1,8 @@
 import { ContentFileProvider } from '@content-ui/react/ContentFileContext'
-import { ContentLeafsProvider, ContentRendererMemo } from '@content-ui/react/ContentLeafsContext'
+import { ContentLeavesProvider, ContentRendererMemo } from '@content-ui/react/ContentLeavesContext'
 import { ContentParser } from '@content-ui/md/parser/ContentParser'
 import { ViewerBoxRouter } from '@content-ui/md-mui/ViewerBoxRouter'
-import { renderMapping } from '@content-ui/md-mui/LeafsMarkdown'
+import { renderMapping } from '@content-ui/md-mui/LeavesMarkdown'
 import { Express } from 'express'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
@@ -31,7 +31,7 @@ This is **rendered static on server**.
 
         const html = renderToStaticMarkup(
             <StaticRouter location={req.url}>
-                <ContentLeafsProvider Renderer={ContentRendererMemo} renderMap={renderMapping}>
+                <ContentLeavesProvider Renderer={ContentRendererMemo} renderMap={renderMapping}>
                     <ContentFileProvider
                         root={root}
                         file={file}
@@ -41,7 +41,7 @@ This is **rendered static on server**.
                             processing={'success'}
                         />
                     </ContentFileProvider>
-                </ContentLeafsProvider>
+                </ContentLeavesProvider>
             </StaticRouter>,
         )
         return res.send(html)
