@@ -3,13 +3,13 @@
     "setupTasks": [
         {
             "name": "Install Dependencies",
-            "command": "npm install"
+            "command": "pnpm install"
         }
     ],
     "tasks": {
         "start": {
             "name": "Start Sandbox",
-            "command": "npm start",
+            "command": "pnpm start",
             "runAtStart": true,
             "preview": {
                 "port": 5173
@@ -17,7 +17,7 @@
         },
         "build": {
             "name": "Build Sandbox",
-            "command": "npm run build",
+            "command": "pnpm run build",
             "runAtStart": false
         }
     }
