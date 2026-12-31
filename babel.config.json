@@ -12,23 +12,16 @@
                 "runtime": "automatic"
             }
         ],
-        "@babel/preset-typescript"
+        [
+            "@babel/preset-typescript",
+            {
+                "onlyRemoveTypeImports": false
+            }
+        ]
     ],
     "plugins": [
     ],
     "env": {
-        "cjs": {
-            "presets": [
-                "@babel/preset-env",
-                [
-                    "@babel/preset-react",
-                    {
-                        "runtime": "automatic"
-                    }
-                ],
-                "@babel/preset-typescript"
-            ]
-        },
         "test": {
             "presets": [
                 [
@@ -43,7 +36,12 @@
                         "runtime": "automatic"
                     }
                 ],
-                "@babel/preset-typescript"
+                [
+                    "@babel/preset-typescript",
+                    {
+                        "onlyRemoveTypeImports": false
+                    }
+                ]
             ]
         },
         "node": {
@@ -57,7 +55,12 @@
                         "modules": false
                     }
                 ],
-                "@babel/preset-typescript"
+                [
+                    "@babel/preset-typescript",
+                    {
+                        "onlyRemoveTypeImports": false
+                    }
+                ]
             ]
         }
     }

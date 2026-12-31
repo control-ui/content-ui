@@ -1,12 +1,12 @@
 {
     "name": "@content-ui/react",
-    "version": "0.2.1",
+    "version": "0.2.2",
     "description": "",
     "author": "Michael Becker <michael@bemit.codes> (https://bemit.codes)",
     "license": "MIT",
     "repository": {
         "type": "git",
-        "url": "https://github.com/control-ui/content-ui.git",
+        "url": "git+https://github.com/control-ui/content-ui.git",
         "directory": "packages/react"
     },
     "type": "module",
@@ -66,6 +66,10 @@
         "./useLeafFollower": {
             "types": "./useLeafFollower.d.ts",
             "import": "./useLeafFollower.js"
+        },
+        "./useSelectionFollower": {
+            "types": "./useSelectionFollower.d.ts",
+            "import": "./useSelectionFollower.js"
         },
         "./useMemoObject": {
             "types": "./useMemoObject.d.ts",
