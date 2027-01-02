@@ -3,7 +3,7 @@
     "setupTasks": [
         {
             "name": "Install Dependencies",
-            "command": "pnpm install"
+            "command": "pnpm install --config.node-linker=hoisted --config.confirm-modules-purge=false"
         }
     ],
     "tasks": {

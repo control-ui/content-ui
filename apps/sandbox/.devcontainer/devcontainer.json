@@ -1,4 +1,12 @@
 {
     "name": "Content-UI Sandbox",
-    "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm"
+    "image": "mcr.microsoft.com/devcontainers/typescript-node:24-bookworm",
+    "postCreateCommand": "pnpm install --config.node-linker=hoisted --config.confirm-modules-purge=false",
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "typescript.tsdk": "node_modules/typescript/lib"
+            }
+        }
+    }
 }
